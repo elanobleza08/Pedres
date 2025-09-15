@@ -1,0 +1,44 @@
+document.getElementById('year').textContent = new Date().getFullYear();
+
+let cart = [];
+
+function addToCart(name, price) {
+  let item = cart.find(p => p.name === name);
+  if(item){
+    item.qty++;
+  } else {
+    cart.push({name, price, qty:1});
+  }
+  renderCart();
+}
+
+function removeFromCart(name){
+  cart = cart.filter(p => p.name !== name);
+  renderCart();
+}
+
+function renderCart(){
+  let tbody = document.querySelector('#cartTable tbody');
+  tbody.innerHTML = '';
+  let total = 0;
+  cart.forEach(item => {
+    let row = document.createElement('tr');
+    row.innerHTML = `<td>${item.name}</td><td>₱${item.price}</td><td>${item.qty}</td><td>₱${item.price*item.qty}</td><td><button onclick="removeFromCart('${item.name}')">X</button></td>`;
+    tbody.appendChild(row);
+    total += item.price*item.qty;
+  });
+  document.getElementById('cartTotal').textContent = 'Total: ₱' + total;
+}
+
+function searchProducts(){
+  let input = document.getElementById('search').value.toLowerCase();
+  let products = document.querySelectorAll('#product-list .card');
+  products.forEach(p => {
+    let name = p.getAttribute('data-name');
+    if(name.includes(input)){
+      p.style.display = 'block';
+    } else {
+      p.style.display = 'none';
+    }
+  });
+}
